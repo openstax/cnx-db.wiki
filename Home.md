@@ -37,7 +37,7 @@ This is what I did to get changes from Connexions/cnx-archive and Connexions/cnx
 6. Move files in the commits to the new cnxdb directories:
    
    ```
-   git filter-branch -f --tree-filter 'test -d cnxdb/migrations && mv migrations/* cnxdb/schema; test -d cnxdb/archive-sql && mv * cnxdb/archive-sql || echo -n' HEAD
+   git filter-branch -f --tree-filter 'test -d cnxdb/migrations && mv migrations/* cnxdb/migrations; test -d cnxdb/archive-sql && mv * cnxdb/archive-sql || echo -n' HEAD
    ```
 7. Go back to cnx-db and add cnx-archive as a remote:
    
