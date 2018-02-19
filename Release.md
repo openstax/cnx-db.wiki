@@ -15,6 +15,18 @@ Firstly, follow the [Tagging and Release Workflow](https://github.com/Connexions
 
 Release the Docker container image. This will provide a database container with the python code and dependencies within it. The end result of this process should be a container image available at [hub.docker.com/r/openstax/cnx-db](https://hub.docker.com/r/openstax/cnx-db).
 
+The base postgres container occasionally becomes outdated, so we roll our own before doing a release. (One or more of the apt repo packages can get upgraded during our build, which causes the container to not run properly. To prevent this we simply roll our own version of the postgres container, which is most of the time going to be the same.)
+
+Release openstax/postgres container:
+```sh
+git clone git@github.com:docker-library/postgres.git
+cd 9.4
+docker build -t openstax/postgres:9.4 -t openstax/postgres:latest .
+docker push openstax/postgres:9.4
+docker push openstax/postgres:latest
+```
+
+Release openstax/cnx-db container:
 ```sh
 docker build -t openstax/cnx-db:X.X.X -t openstax/cnx-db:latest .
 docker push openstax/cnx-db:X.X.X
