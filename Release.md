@@ -28,8 +28,9 @@ docker push openstax/postgres:latest
 
 Release openstax/cnx-db container:
 ```sh
-docker build -t openstax/cnx-db:X.X.X -t openstax/cnx-db:latest .
-docker push openstax/cnx-db:X.X.X
+export VER=$(python setup.py --version)
+docker build -t openstax/cnx-db:${VER} -t openstax/cnx-db:latest .
+docker push openstax/cnx-db:${VER}
 docker push openstax/cnx-db:latest
 ```
 
