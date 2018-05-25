@@ -5,7 +5,8 @@ Requirements:
  - Python 3.x
  - Docker
 
-Please do not do a partial release. This includes releasing: the Python package, the documentation and the Docker image at the same time. If you are not able to do all of this, please contact someone that can.
+
+Note that various parts of the OpenStax development and deployment systems depend on all three components: the Python packages (both 2.7 and 3.X), the documentation and the Docker image. Do not do a partial release. If these instructions are not sufficient, any of the senior devs should be able to help.
 
 ### The Python package
 
