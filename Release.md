@@ -10,7 +10,7 @@ Note that various parts of the OpenStax development and deployment systems depen
 
 ### The Python package
 
-Firstly, follow the [Tagging and Release Workflow](https://github.com/Connexions/devops/wiki/Tagging-and-Release-Workflow) in the DevOps wiki. The end result of that process should be the release of [a Python package to pypi.python.org named cnx-db](.
+Firstly, follow the [Tagging and Release Workflow](https://github.com/Connexions/devops/wiki/Tagging-and-Release-Workflow) in the DevOps wiki. The end result of that process should be the release of [a Python package to pypi.org named cnx-db](https://pypi.org/project/cnx-db/).
 
 ### The Docker container
 
