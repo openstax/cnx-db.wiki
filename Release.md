@@ -12,6 +12,8 @@ Note that various parts of the OpenStax development and deployment systems depen
 
 Firstly, follow the [Tagging and Release Workflow](https://github.com/Connexions/devops/wiki/Tagging-and-Release-Workflow) in the DevOps wiki. The end result of that process should be the release of [a Python package to pypi.org named cnx-db](https://pypi.org/project/cnx-db/).
 
+One difference will be the distribution creation. Run `python setup.py bdist_wheel --universal`. The `--universal` option makes the distribution both py2 and py3 compatible. We don't have source that is version specific, so the resulting distribution will work as expected in either version.
+
 ### The Docker container
 
 Release the Docker container image. This will provide a database container with the python code and dependencies within it. The end result of this process should be a container image available at [hub.docker.com/r/openstax/cnx-db](https://hub.docker.com/r/openstax/cnx-db).
