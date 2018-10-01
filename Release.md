@@ -1,3 +1,6 @@
+
+Much of this information is now deprecated. See the automation of these steps in [Build the Docker image and Python distribution](https://github.com/Connexions/cnx-db/pull/160)
+
 ## Instructions
 
 Requirements:
