@@ -1,11 +1,8 @@
 As of Apr-12018, I (M. Mulich) use these instructions to test this project. They aren't the instructions to fully test the code, but they work quickly and effectively for developer testing purposes.
 
-### Pre-steps
+As of Apr-12019, I (M. Mulich) use these instructions to test this project. This can be used to test the project. However, it lacks the ability to test the virtualenv parts at this time. Otherwise, the tests works just as they would on a host system.
 
-1. Start the docker machine: ``docker-machine start``
-1. Set the docker environment variables: ``eval $(docker-machine env)``
-1. Set up the local python environment: ``make pyenv PYTHON_VERSION=2``
-1. Source the local python virtual environment: ``source .state/env/bin/activate``
+- Assumes Docker.app is installed
 
 ### Environment setup
 
@@ -16,11 +13,23 @@ As of Apr-12018, I (M. Mulich) use these instructions to test this project. They
 
 ### Run the tests
 
+Run the tests within the container:
 ```sh
+docker-compose exec db /bin/bash
+```
+
+Install some extra bits and set things up:
+```sh
+apt-get install python-virtualenv -y
+rm -rf .state
 # Use these lines to setup the testing environment
-export DB_URL="postgresql://rhaptos@$(docker-machine ip):5432/repository"
+# We don't testing the virtualenv support within the container
 export AS_VENV_IMPORTABLE=0
+# Setup the environment to python2, because that's what is in production
+make pyenv PYTHON_VERSION=2
 source .state/env/bin/activate
+
+Repeatably run the tests using:
 # Then use the follow line repeatedly to run the tests
-python -m pytest -vv --pdb
+python -m pytest -vv tests --pdb
 ```
