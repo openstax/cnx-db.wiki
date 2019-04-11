@@ -28,8 +28,10 @@ export AS_VENV_IMPORTABLE=0
 # Setup the environment to python2, because that's what is in production
 make pyenv PYTHON_VERSION=2
 source .state/env/bin/activate
+```
 
 Repeatably run the tests using:
+```sh
 # Then use the follow line repeatedly to run the tests
 python -m pytest -vv tests --pdb
 ```
